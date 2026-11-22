@@ -4,11 +4,55 @@
   <a href="https://tpy001.github.io/ForceLDM/"><img src="https://img.shields.io/badge/Project-Page-3273DC?logo=googlechrome&amp;logoColor=white" alt="ForceLDM project page"></a>
   <a href="https://huggingface.co/datasets/PeiYuan001/forceldm-dataset"><img src="https://img.shields.io/badge/Data-Hugging%20Face-FFD21E?logo=huggingface&amp;logoColor=black" alt="Data on Hugging Face"></a>
   <a href="https://github.com/tpy001/ForceLDM-code/tree/forceldm"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github&amp;logoColor=white" alt="Code on GitHub"></a>
-  <!-- Add the arXiv URL here when the paper is available. -->
-  <img src="https://img.shields.io/badge/arXiv-Coming%20soon-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv paper coming soon" title="Paper link coming soon">
+  <a href="https://arxiv.org/abs/2611.03294"><img src="https://img.shields.io/badge/arXiv-2611.03294-B31B1B?logo=arxiv&amp;logoColor=white" alt="Paper on arXiv"></a>
 </p>
 
 **ForceLDM** is a force-aware latent dynamics model built on **π₀** for contact-rich manipulation. It distills future contact and motion dynamics from privileged force/torque and optical flow signals into a policy that acts using only current observations.
+
+## Method overview
+
+<p align="center">
+  <img src="docs/images/forceldm-framework.png" alt="ForceLDM framework: teacher-student distillation, future force and optical-flow encoding, and progressive noise injection" width="100%">
+</p>
+
+A teacher action expert encodes privileged future force/torque and optical flow into compact dynamics representations. These representations are distilled into the student's future queries, with progressive noise injection to improve generalization. Only the student is used at deployment; future force and flow are not required.
+
+## Experimental results
+
+ForceLDM achieves **87.1% average success** on five real-world tasks and **68.9%** across six out-of-distribution conditions, outperforming the strongest baseline by **14.9** and **20.0 percentage points**, respectively.
+
+<details>
+<summary>View detailed results and comparisons</summary>
+
+Evaluations use an xArm 7 robot. All methods are fully fine-tuned on the same collected dataset with the same training configuration. Success rates are percentages; **bold** indicates the best result in each column, including ties.
+
+### Real-world contact-rich manipulation
+
+Five tasks, with 20–30 evaluation rollouts per task.
+
+| Method | USB Insertion | Gear Assembly | Box Flipping | Board Wiping | VGA Plugging | Average |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| π₀ w/o Force | 44.0 | 46.7 | 55.0 | 60.0 | 0.0 | 41.1 |
+| π₀ w/ Force | 64.0 | 83.3 | 70.0 | 70.0 | 5.0 | 58.5 |
+| TA-VLA | 80.0 | **93.3** | 80.0 | 75.0 | 10.0 | 67.7 |
+| ForceVLA | 52.0 | 66.7 | 65.0 | 65.0 | 5.0 | 50.7 |
+| Seer w/ Force | 76.0 | 70.0 | **95.0** | 70.0 | 50.0 | 72.2 |
+| **ForceLDM (Ours)** | **92.0** | 83.3 | **95.0** | **80.0** | **85.0** | **87.1** |
+
+### Out-of-distribution generalization
+
+Six OOD conditions across three tasks, with 15 evaluation trials per condition.
+
+| Method | USB: Unseen Object | USB: Occlusion | Gear: Unseen Height | Gear: Unseen Color | Box: Unseen Material | Box: Unseen Size | Average |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| π₀ w/o Force | 20.0 | 26.7 | 0.0 | 40.0 | 26.7 | 0.0 | 18.9 |
+| π₀ w/ Force | 40.0 | 73.3 | 0.0 | 46.7 | 26.7 | 33.3 | 36.7 |
+| TA-VLA | 20.0 | 66.7 | 13.3 | **66.7** | 13.3 | 26.7 | 34.5 |
+| ForceVLA | 26.7 | 20.0 | 0.0 | 40.0 | 0.0 | 13.3 | 16.7 |
+| Seer w/ Force | 46.7 | 20.0 | **53.3** | 60.0 | 73.3 | 40.0 | 48.9 |
+| **ForceLDM (Ours)** | **86.7** | **86.7** | 46.7 | 60.0 | **80.0** | **53.3** | **68.9** |
+
+</details>
 
 ## Installation
 
